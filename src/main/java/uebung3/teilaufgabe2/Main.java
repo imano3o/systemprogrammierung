@@ -26,6 +26,17 @@ public class Main {
         g.start();
         h.start();
 
+        // u braucht nur y und z -> vor g/h joinen, damit u so frueh wie moeglich startet
+        try {
+            y.join();
+            z.join();
+        } catch (InterruptedException e) {
+            System.out.println("Thread y oder z unterbrochen");
+        }
+
+        Thread u = new Thread("u", y.getErgebnis(), z.getErgebnis());
+        u.start();
+
         try {
             g.join();
             h.join();
