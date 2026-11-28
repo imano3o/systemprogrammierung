@@ -2,10 +2,13 @@ package uebung3.teilaufgabe2;
 
 public class Main {
     public static void main(String[] args) {
-        Thread d = new Thread(2,2);
-        Thread a = new Thread(2,25,2);
-        Thread y = new Thread(8,5,3);
-        Thread z = new Thread(2,5);
+        java.lang.Thread.currentThread().setName("main");
+        long start = System.currentTimeMillis();
+
+        Thread d = new Thread("d", 2, 2);
+        Thread a = new Thread("xa", 2, 25, 2);   // x = 2*25; a = x*2 zusammengefasst
+        Thread y = new Thread("by", 8, 5, 3);    // b = 8*5;  y = b*3 zusammengefasst
+        Thread z = new Thread("z", 2, 5);
 
         d.start();
         a.start();
@@ -18,8 +21,8 @@ public class Main {
             System.out.println("Thread d unterbrochen");
         }
 
-        Thread g = new Thread(d.getErgebnis(),3);
-        Thread h = new  Thread(d.getErgebnis(),5);
+        Thread g = new Thread("g", d.getErgebnis(), 3);
+        Thread h = new Thread("h", d.getErgebnis(), 5);
         g.start();
         h.start();
 
@@ -30,18 +33,8 @@ public class Main {
             System.out.println("Thread g oder h unterbrochen");
         }
 
-        Thread i = new  Thread(g.getErgebnis(),h.getErgebnis());
+        Thread i = new Thread("i", g.getErgebnis(), h.getErgebnis());
         i.start();
-
-        try {
-            y.join();
-            z.join();
-        } catch (InterruptedException e) {
-            System.out.println("Thread y oder z unterbrochen");
-        }
-
-        Thread u = new Thread(y.getErgebnis(),z.getErgebnis());
-        u.start();
 
         try {
             a.join();
@@ -50,7 +43,7 @@ public class Main {
             System.out.println("Thread a oder i unterbrochen");
         }
 
-        Thread v = new Thread(a.getErgebnis(),i.getErgebnis());
+        Thread v = new Thread("v", a.getErgebnis(), i.getErgebnis());
         v.start();
 
         try {
@@ -60,8 +53,8 @@ public class Main {
             System.out.println("Thread v oder u unterbrochen");
         }
 
-        int c = v.getErgebnis()/u.getErgebnis();
-        System.out.println("Das Ergebnis von c ist: " + c);
-
+        int c = v.getErgebnis() / u.getErgebnis();
+        Thread.log("c = v/u = " + v.getErgebnis() + "/" + u.getErgebnis() + " = " + c);
+        System.out.println("Gesamtdauer: " + (System.currentTimeMillis() - start) + " ms (sequentiell 9000 ms)");
     }
 }
