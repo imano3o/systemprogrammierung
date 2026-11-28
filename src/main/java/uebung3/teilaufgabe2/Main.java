@@ -2,9 +2,9 @@ package uebung3.teilaufgabe2;
 
 public class Main {
     public static void main(String[] args) {
-        java.lang.Thread.currentThread().setName("main");
         long start = System.currentTimeMillis();
 
+        // Teilaufgabe 4: Thread heisst wie die berechnete Variable (gilt fuer alle new Thread("...") hier)
         Thread d = new Thread("d", 2, 2);
         Thread a = new Thread("xa", 2, 25, 2);   // x = 2*25; a = x*2 zusammengefasst
         Thread y = new Thread("by", 8, 5, 3);    // b = 8*5;  y = b*3 zusammengefasst
@@ -26,7 +26,6 @@ public class Main {
         g.start();
         h.start();
 
-        // u braucht nur y und z -> vor g/h joinen, damit u so frueh wie moeglich startet
         try {
             y.join();
             z.join();

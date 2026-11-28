@@ -9,7 +9,7 @@ public class Thread extends java.lang.Thread {
     private boolean dreiParameter;
     private int ergebnis;
 
-    // name = berechnete Variable (Aufgabe 4), z.B. "d" oder "xa"
+    // Teilaufgabe 4: Thread heisst wie die berechnete Variable, z.B. "d" oder "xa"
     public Thread(String name, int zahl1, int zahl2, int zahl3) {
         super(name);
         this.zahl1 = zahl1;
@@ -18,6 +18,7 @@ public class Thread extends java.lang.Thread {
         this.dreiParameter = true;
     }
 
+    // Teilaufgabe 4: Thread heisst wie die berechnete Variable
     public Thread(String name, int zahl1, int zahl2) {
         super(name);
         this.zahl1 = zahl1;
@@ -34,7 +35,7 @@ public class Thread extends java.lang.Thread {
             ergebnis = zahl1 * zahl2;
         }
         try {
-            Thread.sleep(1000); // lange Bearbeitungsdauer simulieren
+            Thread.sleep(1000); // Teilaufgabe 4: lange Bearbeitungsdauer mit sleep nachbilden
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
