@@ -6,15 +6,16 @@ public class Thread extends java.lang.Thread {
     private int zahl3;
     private int ergebnis;
 
-    public Thread(int zahl1, int zahl2, int zahl3) {
-        super();
+    // name = berechnete Variable (Aufgabe 4), z.B. "d" oder "xa"
+    public Thread(String name, int zahl1, int zahl2, int zahl3) {
+        super(name);
         this.zahl1 = zahl1;
         this.zahl2 = zahl2;
         this.zahl3 = zahl3;
     }
 
-    public Thread(int zahl1, int zahl2) {
-        super();
+    public Thread(String name, int zahl1, int zahl2) {
+        super(name);
         this.zahl1 = zahl1;
         this.zahl2 = zahl2;
     }
