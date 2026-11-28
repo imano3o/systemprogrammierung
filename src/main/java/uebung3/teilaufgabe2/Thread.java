@@ -1,6 +1,8 @@
 package uebung3.teilaufgabe2;
 
 public class Thread extends java.lang.Thread {
+    private static final long START = System.currentTimeMillis();
+
     private int zahl1;
     private int zahl2;
     private int zahl3;
@@ -25,19 +27,26 @@ public class Thread extends java.lang.Thread {
 
     @Override
     public void run() {
+        log("startet");
         if (dreiParameter) {
             ergebnis = zahl1 * zahl2 * zahl3;
         } else {
             ergebnis = zahl1 * zahl2;
         }
         try {
-            Thread.sleep(1000);
+            Thread.sleep(1000); // lange Bearbeitungsdauer simulieren
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        log("fertig, Ergebnis = " + ergebnis);
     }
 
     public int getErgebnis() {
         return ergebnis;
+    }
+
+    public static void log(String text) {
+        long t = System.currentTimeMillis() - START;
+        System.out.printf("[%5d ms] %-4s %s%n", t, currentThread().getName(), text);
     }
 }
