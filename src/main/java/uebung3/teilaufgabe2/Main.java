@@ -61,6 +61,6 @@ public class Main {
         }
 
         int c = v.getErgebnis() / u.getErgebnis();
-        Thread.log("c = v/u = " + v.getErgebnis() + "/" + u.getErgebnis() + " = " + c);
+        System.out.println("c = v/u = " + v.getErgebnis() + "/" + u.getErgebnis() + " = " + c);
     }
 }
