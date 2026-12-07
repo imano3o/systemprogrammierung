@@ -1,6 +1,9 @@
 package uebung3.teilaufgabe2;
 
+import java.util.Random;
+
 public class Thread extends java.lang.Thread {
+    private static final Random random = new Random();
     private static final long START = System.currentTimeMillis();
 
     private int zahl1;
@@ -9,7 +12,6 @@ public class Thread extends java.lang.Thread {
     private boolean dreiParameter;
     private int ergebnis;
 
-    // Teilaufgabe 4: Thread heisst wie die berechnete Variable, z.B. "d" oder "xa"
     public Thread(String name, int zahl1, int zahl2, int zahl3) {
         super(name);
         this.zahl1 = zahl1;
@@ -18,7 +20,6 @@ public class Thread extends java.lang.Thread {
         this.dreiParameter = true;
     }
 
-    // Teilaufgabe 4: Thread heisst wie die berechnete Variable
     public Thread(String name, int zahl1, int zahl2) {
         super(name);
         this.zahl1 = zahl1;
@@ -35,7 +36,7 @@ public class Thread extends java.lang.Thread {
             ergebnis = zahl1 * zahl2;
         }
         try {
-            Thread.sleep(1000); // Teilaufgabe 4: lange Bearbeitungsdauer mit sleep nachbilden
+            Thread.sleep(1000 + random.nextInt(1001));
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

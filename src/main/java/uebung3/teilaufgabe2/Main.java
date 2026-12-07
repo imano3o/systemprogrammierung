@@ -2,12 +2,9 @@ package uebung3.teilaufgabe2;
 
 public class Main {
     public static void main(String[] args) {
-        long start = System.currentTimeMillis();
-
-        // Teilaufgabe 4: Thread heisst wie die berechnete Variable (gilt fuer alle new Thread("...") hier)
         Thread d = new Thread("d", 2, 2);
-        Thread a = new Thread("xa", 2, 25, 2);   // x = 2*25; a = x*2 zusammengefasst
-        Thread y = new Thread("by", 8, 5, 3);    // b = 8*5;  y = b*3 zusammengefasst
+        Thread a = new Thread("a", 2, 25, 2);   // x = 2*25; a = x*2 zusammengefasst
+        Thread y = new Thread("y", 8, 5, 3);    // b = 8*5;  y = b*3 zusammengefasst
         Thread z = new Thread("z", 2, 5);
 
         d.start();
@@ -65,6 +62,5 @@ public class Main {
 
         int c = v.getErgebnis() / u.getErgebnis();
         Thread.log("c = v/u = " + v.getErgebnis() + "/" + u.getErgebnis() + " = " + c);
-        System.out.println("Gesamtdauer: " + (System.currentTimeMillis() - start) + " ms (sequentiell 9000 ms)");
     }
 }
