@@ -8,6 +8,7 @@ public class ThreadAYZ extends Thread {
     private int zahl1;
     private int zahl2;
     private int zahl3;
+    private boolean dreiParameter;
     private Semaphore fertig;
     private int ergebnis;
 
@@ -16,17 +17,26 @@ public class ThreadAYZ extends Thread {
         this.zahl1 = zahl1;
         this.zahl2 = zahl2;
         this.zahl3 = zahl3;
+        this.dreiParameter = true;
         this.fertig = fertig;
     }
 
     public ThreadAYZ(String name, int zahl1, int zahl2, Semaphore fertig) {
-        this(name, zahl1, zahl2, 1, fertig);
+        super(name);
+        this.zahl1 = zahl1;
+        this.zahl2 = zahl2;
+        this.dreiParameter = false;
+        this.fertig = fertig;
     }
 
     @Override
     public void run() {
         System.out.println(getName() + " startet");
-        ergebnis = zahl1 * zahl2 * zahl3;
+        if (dreiParameter) {
+            ergebnis = zahl1 * zahl2 * zahl3;
+        } else {
+            ergebnis = zahl1 * zahl2;
+        }
         try {
             Thread.sleep(1000 + random.nextInt(1001));
         } catch (InterruptedException e) {
