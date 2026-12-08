@@ -4,21 +4,20 @@ import java.util.concurrent.Semaphore;
 
 public class Main {
     public static void main(String[] args) {
-        Semaphore sG = new Semaphore(0);
-        Semaphore sH = new Semaphore(0);
-        Semaphore sI = new Semaphore(0);
-        Semaphore sU = new Semaphore(0);
-        Semaphore sV = new Semaphore(0);
+        Semaphore s1 = new Semaphore(0);
+        Semaphore s2 = new Semaphore(0);
+        Semaphore s3 = new Semaphore(0);
+        Semaphore s4 = new Semaphore(0);
 
-        ThreadD d = new ThreadD("d", 2, 2, sG, sH);
-        ThreadAYZ a = new ThreadAYZ("a", 2, 25, 2, sV);
-        ThreadAYZ y = new ThreadAYZ("y", 8, 5, 3, sU);
-        ThreadAYZ z = new ThreadAYZ("z", 2, 5, sU);
-        ThreadGH g = new ThreadGH("g", d, 3, sG, sI);
-        ThreadGH h = new ThreadGH("h", d, 5, sH, sI);
-        ThreadI i = new ThreadI("i", g, h, sI, sV);
-        ThreadU u = new ThreadU("u", y, z, sU);
-        ThreadV v = new ThreadV("v", a, i, sV);
+        ThreadD d = new ThreadD("d", 2, 2, s1);
+        ThreadAYZ a = new ThreadAYZ("a", 2, 25, 2, s3);
+        ThreadAYZ y = new ThreadAYZ("y", 8, 5, 3, s4);
+        ThreadAYZ z = new ThreadAYZ("z", 2, 5, s4);
+        ThreadGH g = new ThreadGH("g", d, 3, s1, s2);
+        ThreadGH h = new ThreadGH("h", d, 5, s1, s2);
+        ThreadI i = new ThreadI("i", g, h, s2, s3);
+        ThreadU u = new ThreadU("u", y, z, s4);
+        ThreadV v = new ThreadV("v", a, i, s3);
 
         d.start();
         a.start();

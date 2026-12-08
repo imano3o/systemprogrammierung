@@ -7,16 +7,14 @@ public class ThreadD extends Thread {
     private static final Random random = new Random();
     private int zahl1;
     private int zahl2;
-    private Semaphore fertigG;
-    private Semaphore fertigH;
+    private Semaphore fertig;
     private int ergebnis;
 
-    public ThreadD(String name, int zahl1, int zahl2, Semaphore fertigG, Semaphore fertigH) {
+    public ThreadD(String name, int zahl1, int zahl2, Semaphore fertig) {
         super(name);
         this.zahl1 = zahl1;
         this.zahl2 = zahl2;
-        this.fertigG = fertigG;
-        this.fertigH = fertigH;
+        this.fertig = fertig;
     }
 
     @Override
@@ -29,8 +27,7 @@ public class ThreadD extends Thread {
             e.printStackTrace();
         }
         System.out.println(getName() + " = " + ergebnis);
-        fertigG.release();
-        fertigH.release();
+        fertig.release(2);
     }
 
     public int getErgebnis() {
