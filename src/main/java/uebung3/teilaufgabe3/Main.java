@@ -11,18 +11,18 @@ public class Main {
         Semaphore sV = new Semaphore(0);
 
         ThreadD d = new ThreadD("d", 2, 2, sG, sH);
-        ThreadAYZ xa = new ThreadAYZ("xa", 2, 25, 2, sV);
-        ThreadAYZ by = new ThreadAYZ("by", 8, 5, 3, sU);
+        ThreadAYZ a = new ThreadAYZ("a", 2, 25, 2, sV);
+        ThreadAYZ y = new ThreadAYZ("y", 8, 5, 3, sU);
         ThreadAYZ z = new ThreadAYZ("z", 2, 5, sU);
         ThreadGH g = new ThreadGH("g", d, 3, sG, sI);
         ThreadGH h = new ThreadGH("h", d, 5, sH, sI);
         ThreadI i = new ThreadI("i", g, h, sI, sV);
-        ThreadU u = new ThreadU("u", by, z, sU);
-        ThreadV v = new ThreadV("v", xa, i, sV);
+        ThreadU u = new ThreadU("u", y, z, sU);
+        ThreadV v = new ThreadV("v", a, i, sV);
 
         d.start();
-        xa.start();
-        by.start();
+        a.start();
+        y.start();
         z.start();
         g.start();
         h.start();
