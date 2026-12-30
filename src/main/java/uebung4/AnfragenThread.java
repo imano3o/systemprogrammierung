@@ -1,9 +1,9 @@
 package uebung4;
 
 public class AnfragenThread extends Thread {
-    private Monitor monitor;
-    private Datenbank datenbank;
-    private int artikelNr;
+    private final Monitor monitor;
+    private final Datenbank datenbank;
+    private final int artikelNr;
 
     public AnfragenThread(Monitor monitor, Datenbank datenbank, int artikelNr) {
         this.monitor = monitor;

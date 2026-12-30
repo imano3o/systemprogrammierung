@@ -1,10 +1,10 @@
 package uebung4;
 
 public class ArtikelausgangThread extends Thread {
-    private Monitor monitor;
-    private Datenbank datenbank;
-    private int artikelNr;
-    private int menge;
+    private final Monitor monitor;
+    private final Datenbank datenbank;
+    private final int artikelNr;
+    private final int menge;
 
     public ArtikelausgangThread(Monitor monitor, Datenbank datenbank, int artikelNr, int menge) {
         this.monitor = monitor;
